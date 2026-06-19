@@ -1,0 +1,566 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  .naavi-wrap {
+    --cream: #F4F0E5;
+    --cream-deep: #ECE6D6;
+    --card: #FFFFFF;
+    --navy: #1C3A4B;
+    --navy-deep: #142A37;
+    --sage: #5B7A5E;
+    --sage-deep: #3F5941;
+    --amber: #B9803F;
+    --ink: #2B2A26;
+    --ink-soft: #5C5A53;
+    --rule: #DCD5C2;
+    font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--ink);
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 4px 48px;
+    line-height: 1.6;
+  }
+  .naavi-wrap * { box-sizing: border-box; }
+  .naavi-title-block {
+    text-align: center;
+    padding: 28px 8px 22px;
+  }
+  .naavi-title-block .eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--sage-deep);
+    font-weight: 600;
+    margin: 0 0 6px;
+  }
+  .naavi-title-block h1 {
+    font-family: 'Lora', serif;
+    font-weight: 600;
+    font-size: 28px;
+    color: var(--navy);
+    margin: 0 0 6px;
+  }
+  .naavi-title-block p {
+    font-size: 14px;
+    color: var(--ink-soft);
+    margin: 0;
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .naavi-panel {
+    background: var(--cream);
+    border-radius: 14px;
+    padding: 22px 22px 26px;
+  }
+  .naavi-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+  }
+  .naavi-logo {
+    font-family: 'Lora', serif;
+    font-weight: 600;
+    font-size: 19px;
+    color: var(--navy);
+    line-height: 1.1;
+  }
+  .naavi-logo .sub {
+    display: block;
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    font-weight: 600;
+    color: var(--sage-deep);
+    margin-top: 2px;
+  }
+  .preview-pill {
+    font-size: 10.5px;
+    letter-spacing: 0.06em;
+    font-weight: 600;
+    color: var(--amber);
+    border: 1px solid var(--amber);
+    border-radius: 999px;
+    padding: 4px 12px;
+  }
+  .thread { display: flex; flex-direction: column; gap: 14px; }
+  .msg-naavi {
+    align-self: flex-start;
+    max-width: 86%;
+  }
+  .msg-naavi .label {
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--sage-deep);
+    margin: 0 0 6px 2px;
+  }
+  .msg-naavi .bubble {
+    background: var(--card);
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    padding: 14px 18px;
+    font-size: 14.5px;
+  }
+  .msg-naavi .bubble p { margin: 0 0 12px; }
+  .msg-naavi .bubble p:last-child { margin-bottom: 0; }
+  .msg-user {
+    align-self: flex-end;
+    max-width: 86%;
+  }
+  .msg-user .bubble {
+    background: var(--navy);
+    color: #F4F0E5;
+    border-radius: 12px;
+    padding: 14px 18px;
+    font-size: 14.5px;
+  }
+  .msg-user .bubble p { margin: 0 0 12px; }
+  .msg-user .bubble p:last-child { margin-bottom: 0; }
+  .thinking {
+    align-self: flex-start;
+    max-width: 86%;
+  }
+  .thinking .bubble {
+    background: var(--card);
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    padding: 14px 18px;
+    font-size: 14.5px;
+    font-style: italic;
+    color: var(--ink-soft);
+  }
+  .recap-box {
+    align-self: flex-start;
+    max-width: 100%;
+    width: 100%;
+    background: var(--cream-deep);
+    border-radius: 12px;
+    padding: 16px 18px;
+    font-size: 14px;
+    color: var(--ink-soft);
+    margin-top: 4px;
+  }
+  .recap-box p { margin: 0; }
+
+  .plan-toggle-row {
+    margin-top: 22px;
+  }
+  .plan-toggle {
+    width: 100%;
+    background: var(--navy);
+    color: #F4F0E5;
+    border: none;
+    border-radius: 12px;
+    padding: 15px 20px;
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 14.5px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: background 0.15s ease;
+  }
+  .plan-toggle:hover { background: var(--navy-deep); }
+  .plan-toggle .chevron {
+    transition: transform 0.2s ease;
+    font-size: 13px;
+  }
+  .plan-toggle[aria-expanded="true"] .chevron { transform: rotate(180deg); }
+
+  .plan-body {
+    overflow: hidden;
+    max-height: 0;
+    transition: max-height 0.35s ease;
+  }
+  .plan-body.open { max-height: 6000px; }
+
+  .plan-inner {
+    background: var(--card);
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    margin-top: 12px;
+    padding: 26px 26px 8px;
+  }
+  .plan-header { margin-bottom: 18px; }
+  .plan-header .plan-eyebrow {
+    font-size: 10.5px;
+    letter-spacing: 0.1em;
+    font-weight: 600;
+    color: var(--sage-deep);
+    margin: 0 0 4px;
+  }
+  .plan-header h2 {
+    font-family: 'Lora', serif;
+    font-weight: 600;
+    font-size: 21px;
+    color: var(--navy);
+    margin: 0 0 4px;
+  }
+  .plan-header .prepared-for {
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    margin: 0 0 14px;
+  }
+  .plan-header .summary {
+    font-size: 14px;
+    color: var(--ink);
+    background: var(--cream);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin: 0;
+  }
+
+  .start-card {
+    border-top: 1px solid var(--rule);
+    padding: 22px 0;
+  }
+  .start-card:last-of-type { padding-bottom: 26px; }
+  .start-tag {
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: var(--amber);
+    margin: 0 0 6px;
+  }
+  .start-tag.wild { color: var(--sage-deep); }
+  .start-card h3 {
+    font-family: 'Lora', serif;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--navy);
+    margin: 0 0 2px;
+  }
+  .start-card .proj-name {
+    font-size: 13px;
+    font-style: italic;
+    color: var(--ink-soft);
+    margin: 0 0 12px;
+  }
+  .start-card .body-text {
+    font-size: 14px;
+    margin: 0 0 14px;
+  }
+  .mirror-block {
+    background: var(--cream);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin: 0 0 14px;
+  }
+  .mirror-block .tag {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--sage-deep);
+    margin: 0 0 4px;
+  }
+  .mirror-block p {
+    font-size: 13.5px;
+    font-style: italic;
+    color: var(--ink);
+    margin: 0;
+  }
+  .lead-with .tag {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--sage-deep);
+    margin: 0 0 6px;
+  }
+  .lead-with ul {
+    margin: 0;
+    padding-left: 18px;
+  }
+  .lead-with li {
+    font-size: 13.5px;
+    margin: 0 0 6px;
+  }
+  .lead-with li:last-child { margin-bottom: 0; }
+
+  .plan-footer {
+    text-align: center;
+    font-size: 13px;
+    font-style: italic;
+    color: var(--ink-soft);
+    padding: 18px 0 6px;
+  }
+
+  @media (max-width: 520px) {
+    .naavi-panel { padding: 16px 14px 20px; }
+    .plan-inner { padding: 18px 16px 6px; }
+    .msg-naavi, .msg-user { max-width: 94%; }
+  }
+</style>
+
+<div class="naavi-wrap">
+
+  <div class="naavi-title-block">
+    <p class="eyebrow">Pathways Expo Navigator</p>
+    <h1>Conversation with Naavi</h1>
+    <p>Outside the PFT example — a full thread with Naavi, the conversational matchmaking tool for the Pathways Expo, ending in a personalized partnership plan.</p>
+  </div>
+
+  <div class="naavi-panel">
+    <div class="naavi-bar">
+      <div class="naavi-logo">Naavi<span class="sub">PATHWAYS EXPO NAVIGATOR</span></div>
+      <div class="preview-pill">PREVIEW</div>
+    </div>
+
+    <div class="thread">
+
+      <div class="msg-naavi">
+        <p class="label">NAAVI</p>
+        <div class="bubble">
+          <p>Great starting point. There are two ways we could go from here:</p>
+          <p>One is pretty direct — if you already have a sense of what you're looking for, just ask me and I'll search the Pathways network for good fits.</p>
+          <p>The other takes a bit more time — maybe ten or fifteen minutes — where we talk through what you're actually working on before I surface names. That conversation tends to produce sharper matches, because the real collaboration need isn't always the obvious one.</p>
+          <p>Which sounds more useful right now? And if you're not sure, I'm happy to say more about either.</p>
+        </div>
+      </div>
+
+      <div class="msg-user">
+        <div class="bubble">
+          <p>It's nice to meet you, Naavi! Let's talk for a bit, I'm excited to see where the conversation takes us!</p>
+        </div>
+      </div>
+
+      <div class="msg-naavi">
+        <p class="label">NAAVI</p>
+        <div class="bubble">
+          <p>Nice to meet you too! I'm glad you're up for a conversation — these tend to go interesting places.</p>
+          <p>Just so you know before we dive in: what we talk about stays between us. I won't store it, and Pathways won't see it. What carries forward is only the plan we build together by the end, with your input. So you can be honest with me about what's actually going on — not just what reads well in a grant report.</p>
+          <p>So, to start somewhere real: what are you working on right now? Not the elevator pitch version necessarily — just what's actually taking up your energy these days.</p>
+        </div>
+      </div>
+
+      <div class="msg-user">
+        <div class="bubble">
+          <p>My project isn't one of the Pathways Projects, but I'm hoping to connect with others at the Expo who might be interested in some collaborations and potential innovations. I'm a theological librarian, and I do a lot of work with AI literacy instruction. My background is gameful design, and I've been creating engaging, innovative instructional content around AI literacy for theological educators and students.</p>
+          <p>I'm wondering if there may be a project or two that might like to partner to create instructional content for congregants. We'd be thinking about how congregants might use AI to explore and develop their faith. That's what I'm wondering, but I'd love to explore this idea with you and see what might be best. What do you think?</p>
+        </div>
+      </div>
+
+      <div class="msg-naavi">
+        <p class="label">NAAVI</p>
+        <div class="bubble">
+          <p>This is a genuinely interesting niche — theological librarian with a gameful design background doing AI literacy work. That combination isn't common, and I can see why you'd be wondering where it fits in this ecosystem.</p>
+          <p>A few things are already interesting to me about what you said, and I want to make sure I'm understanding them right before we go further.</p>
+          <p>You mentioned congregants specifically — people in the pew exploring and developing their faith through AI. That's a different target than, say, seminary students learning to use AI tools for research, or faculty thinking about AI in the classroom. It sounds like you're imagining something more&hellip; devotional? Formational? I'm curious what that actually looks like in your head — what would a congregant <em>do</em> with what you'd create?</p>
+          <p>And the other thing I'm sitting with: you used the word "partner." I want to understand what you mean by that. Are you looking for a school that would adopt or adapt your existing content? Co-develop something new together? Or more like a testing ground — a project with congregational reach where your materials could find an audience and get refined?</p>
+          <p>Those are different kinds of relationships, and they'd point to pretty different conversations at the Expo.</p>
+        </div>
+      </div>
+
+      <div class="msg-user">
+        <div class="bubble">
+          <p>This is brilliant, thank you for asking these clarifying questions! Truthfully, what a congregant will do with AI is not meaningfully different from what anyone else might generally do with AI; so the focus of our instruction isn't necessarily on augmenting faith or deepening biblical research literacy, although these may be targets of instruction. What's needed is an orientation to dialogical engagement with machines; that's the foundational re-orientation of AI literacy, in my opinion.</p>
+          <p>So, most of the content we develop will be similar to, say, what I offer in a patron-facing workshop with a public library; however, the way we talk about (market) the content will be different and more targeted for a faith community. It's an expansion of "How do we engage with machines conversationally?" to "How do we engage with machines conversationally, including about questions of faith?" From "How do I enhance research with AI?" to "How do I enhance biblical research with AI?" for example. Does that make sense?</p>
+          <p>I'm wondering if anyone else is thinking about how we might "level up" congregants with AI literacy and skills, again, similar to how we might think about patron-facing capacity building in a public library setting. What are your thoughts?</p>
+        </div>
+      </div>
+
+      <div class="msg-naavi">
+        <p class="label">NAAVI</p>
+        <div class="bubble">
+          <p>That makes a lot of sense — and it's a sharper framing than I think most people in this space have landed on. The insight that the <em>foundational skill</em> is the same (dialogical engagement with machines) and what changes is the <em>context and vocabulary</em> — that's actually a meaningful pedagogical distinction, not just a marketing reframe.</p>
+          <p>It also surfaces something worth sitting with for a second: what you're describing isn't really "AI for faith" as a niche product. It's general AI literacy infrastructure, delivered through a faith-community wrapper. Which means the collaboration you're looking for might not be with someone who's <em>already thinking about AI</em> — it might be with someone who has deep congregational reach and is wrestling with how to build capacity in their people, and who hasn't yet thought about AI literacy as one of the tools for that.</p>
+          <p>That reframe matters for who you talk to at the Expo.</p>
+          <p>Here's what I'm curious about: in your gameful design work, what's the moment you're trying to create for a learner? Not the content goal — the <em>experiential</em> thing that happens when the instruction lands well. I ask because that might be the most transferable thing you bring to a partnership, more than any specific curriculum. And it might help me understand what kind of institutional partner would actually know what to do with you.</p>
+          <p>Also &mdash; when you imagine this working well two or three years from now, is your role as a <em>creator</em> whose content gets deployed by others, or are you more interested in being <em>in the room</em> with the communities you're serving?</p>
+        </div>
+      </div>
+
+      <div class="msg-user">
+        <div class="bubble">
+          <p>What excellent questions! So, I am shaped by transformative learning theory (Mezirow), and I'm hoping to facilitate encounters between the self (sameness) and the other (difference) that result in a disorienting dilemma, leading to the possibility of transformed thinking. Does that make sense? I've experienced with students that engaging conversationally or dialogically with AI rather than transactionally often leads to a disorienting dilemma, and I design activities to facilitate such engagement. So, it might be that projects working with congregants on something AI-adjacent but that might now be enhanced with AI would want to partner.</p>
+          <p>Concerning your second question, I'm interested in both creating and being in the room&mdash;but "being in the room" can also be online, asynchronous. What are your thoughts about this?</p>
+        </div>
+      </div>
+
+      <div class="msg-naavi">
+        <p class="label">NAAVI</p>
+        <div class="bubble">
+          <p>That's a rich theoretical grounding — and it clarifies something important. You're not just teaching people <em>about</em> AI; you're using AI as a catalyst for the kind of encounter that Mezirow would recognize as the precondition for real learning. The machine becomes a stand-in for genuine otherness, and the disorienting dilemma isn't incidental — it's the whole point.</p>
+          <p>That's a genuinely distinct offering. Most AI literacy instruction is trying to <em>reduce</em> disorientation. You're trying to <em>produce</em> it, carefully, as a gift.</p>
+          <p>Which makes me wonder about fit in an interesting way. The projects most likely to want this aren't necessarily the ones already doing AI work — they're the ones whose core formation philosophy already has room for disruption, encounter, and transformation as goods in themselves. A project that sees formation as primarily about acquiring skills or content might find your approach&hellip; unsettling in the wrong way. But a project that already thinks formation happens at the edge of comfort, through encounter with difference — they'd recognize what you're offering immediately.</p>
+          <p>So here's what I want to understand better: when you imagine a Pathways project that would "get it" right away, what does their work look like? Are they primarily doing congregational formation? Lay leadership development? Something more explicitly focused on engaging difference or public contexts?</p>
+          <p>And one more thing I'm sitting with — you mentioned projects that are "AI-adjacent but might now be enhanced with AI." Do you have a sense of what that adjacent territory looks like? What kinds of work would be natural on-ramps?</p>
+        </div>
+      </div>
+
+      <div class="msg-user">
+        <div class="bubble">
+          <p>This is great, thank you! Let me try to answer both questions simultaneously: I think working with lay leaders is key&mdash;they can learn to partner with AI to enhance their teaching and leadership, and they can also help congregants learn to use AI; in other words, leveling up lay leaders amplifies reach, and that's what I'm after. The adjacent area might, for example, look like "Bible class" teaching or working with youth. Now, that work can be enhanced with AI, and the capacity-built lay leader becomes a nexus for building capacity in others. Does that make sense? That's what I'm thinking.</p>
+        </div>
+      </div>
+
+      <div class="msg-naavi">
+        <p class="label">NAAVI</p>
+        <div class="bubble">
+          <p>That makes complete sense — and it's actually a more elegant model than you might be giving it credit for. You're not describing a curriculum deployment; you're describing a <em>train-the-trainer</em> ecosystem where the lay leader becomes a node of capacity rather than just a recipient of it. The amplification logic is sound, and it changes the scale of what a single partnership could achieve.</p>
+          <p>The Bible class and youth ministry contexts are good instincts too — those are spaces where lay leaders already have teaching responsibility, often without much pedagogical support, and where the question "how do I engage this material with the people in front of me?" is already live. AI literacy as a tool for <em>that</em> leader, in <em>that</em> context, is a very natural entry point.</p>
+          <p>Here's what I think I'm hearing as the shape of what you're looking for: a project with meaningful congregational reach, already invested in lay leadership development, where the question of <em>how</em> those leaders teach and form others is an active concern — not just <em>what</em> they teach. And ideally one whose formation philosophy has enough openness to disruption and encounter that your Mezirow-shaped approach wouldn't feel foreign.</p>
+          <p>Before I go looking, let me just check one thing with you — does that feel like the heart of it? Or is there something else that feels equally important that we haven't quite named yet?</p>
+        </div>
+      </div>
+
+      <div class="msg-user">
+        <div class="bubble">
+          <p>I think you've nailed it here, honestly. I'm excited to see what possibilities you discern! Thank you!</p>
+        </div>
+      </div>
+
+      <div class="thinking">
+        <div class="bubble">Wonderful — I'm excited to surface some possibilities for you. Give me just a moment to think through the network carefully&hellip;</div>
+      </div>
+
+      <div class="recap-box">
+        <p>You're a theological librarian and gameful designer whose AI literacy work is grounded in transformative learning theory — you're not trying to reduce disorientation, you're trying to produce it as a catalyst for genuine encounter and changed thinking. What you're looking for are Pathways projects with meaningful congregational reach and active lay leadership development, whose formation philosophy already has room for disruption and difference — projects where a train-the-trainer model could turn capacity-built lay leaders into amplifying nodes for broader AI literacy in their communities.</p>
+      </div>
+
+    </div>
+
+    <div class="plan-toggle-row">
+      <button class="plan-toggle" id="planToggleBtn" aria-expanded="false" aria-controls="planBody">
+        <span>View the full Pathway Plan (5 starts + 1 wild card)</span>
+        <span class="chevron">&#9662;</span>
+      </button>
+      <div class="plan-body" id="planBody">
+        <div class="plan-inner">
+
+          <div class="plan-header">
+            <p class="plan-eyebrow">YOUR PATHWAY PLAN</p>
+            <h2>Pathways Expo Navigator</h2>
+            <p class="prepared-for">Prepared for Chris Rosser</p>
+            <p class="summary">You're a theological librarian and gameful designer whose AI literacy work is grounded in transformative learning theory — you're not trying to reduce disorientation, you're trying to produce it as a catalyst for genuine encounter and changed thinking. What you're looking for are Pathways projects with meaningful congregational reach and active lay leadership development, whose formation philosophy already has room for disruption and difference — projects where a train-the-trainer model could turn capacity-built lay leaders into amplifying nodes for broader AI literacy in their communities.</p>
+          </div>
+
+          <div class="start-card">
+            <p class="start-tag">START 1</p>
+            <h3>BSK Theological Seminary (Baptist Seminary of Kentucky)</h3>
+            <p class="proj-name">Tending: A Ministry of Learning</p>
+            <p class="body-text">Tending is explicitly built around congregational capacity-building through trained guides who accompany congregations through cohorts, workshops, and ongoing programmatic support — precisely the train-the-trainer infrastructure your model needs. Their description of 'context-sensitive ministry formation' and investment in scalable, partner-driven ecosystems suggests an institutional posture already oriented toward amplification rather than centralized delivery. They're also actively building technological capacity, which signals openness to AI-adjacent innovation.</p>
+            <div class="mirror-block">
+              <p class="tag">A MIRROR</p>
+              <p>They're already building the network through which your approach could travel.</p>
+            </div>
+            <div class="lead-with">
+              <p class="tag">LEAD WITH</p>
+              <ul>
+                <li>You're building guides who accompany congregations — have you thought about what it would mean to equip those guides with AI literacy as part of their formation toolkit?</li>
+                <li>What does 'context-sensitive' look like when the context includes congregants already using AI on their own, without guidance?</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="start-card">
+            <p class="start-tag">START 2</p>
+            <h3>Campbell University Divinity School (Campbell University)</h3>
+            <p class="proj-name">Cultivating Cultures of Calling</p>
+            <p class="body-text">Their Center for Calling and Ministry is explicitly focused on strengthening congregational cultures and identifying emerging leaders among younger generations — exactly the lay leader and youth-adjacent territory you named. Their network includes Baptist Women in Ministry and Passport, Inc., suggesting comfort with diverse pedagogical approaches and formational experimentation. The project's emphasis on 'aligned messaging' and 'coordinated learning' across a collaborative network means they're already thinking about how formation travels through communities.</p>
+            <div class="mirror-block">
+              <p class="tag">A MIRROR</p>
+              <p>They're trying to change congregational culture from within — and you have a tool that could accelerate exactly that kind of internal shift.</p>
+            </div>
+            <div class="lead-with">
+              <p class="tag">LEAD WITH</p>
+              <ul>
+                <li>When you're trying to cultivate a 'culture of calling' in a congregation, what role do you imagine technology playing in how younger people discern and explore that call?</li>
+                <li>Have you encountered the idea that dialogical engagement with AI might itself be a form of vocational reflection for young people?</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="start-card">
+            <p class="start-tag">START 3</p>
+            <h3>Eden Theological Seminary</h3>
+            <p class="proj-name">Momentum for Ministry Initiative</p>
+            <p class="body-text">Eden's project is explicitly oriented around how congregations and seminaries 'learn together how to thrive in the digital and global age' — that framing is remarkably close to your own. Their fellowship cohort model for recent alumni serving as congregational leaders creates a natural audience for train-the-trainer AI literacy work, and their investment in co-creating courses with collaborating seminaries suggests genuine openness to outside pedagogical partnership. The digital and global framing isn't incidental — it's the organizing premise of their initiative.</p>
+            <div class="mirror-block">
+              <p class="tag">A MIRROR</p>
+              <p>They've already named the digital age as the challenge; you have a formation-grounded response to it they haven't yet imagined.</p>
+            </div>
+            <div class="lead-with">
+              <p class="tag">LEAD WITH</p>
+              <ul>
+                <li>You're preparing leaders to help congregations thrive in the digital age — what does that actually mean for someone leading a Bible study on a Wednesday night?</li>
+                <li>What would it look like if the cohort fellows you're forming became the first cohort of AI-literate lay leader trainers in their congregations?</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="start-card">
+            <p class="start-tag">START 4</p>
+            <h3>Kairos University</h3>
+            <p class="proj-name">Novare</p>
+            <p class="body-text">Novare is one of the most expansive collaborative ecosystems in the Pathways network — 60+ collaborators focused on accessible, contextually grounded pastoral formation and adaptive organizational change. Their explicit aim to 'catalyze the development of new approaches to theological education' and build capacity for adaptive change signals exactly the institutional openness to disruption your Mezirow-shaped approach requires. Their breadth of partners also means a successful pilot could travel widely through an already-functioning network.</p>
+            <div class="mirror-block">
+              <p class="tag">A MIRROR</p>
+              <p>They're explicitly in the business of catalyzing new approaches — you might be one of them.</p>
+            </div>
+            <div class="lead-with">
+              <p class="tag">LEAD WITH</p>
+              <ul>
+                <li>You're working to help organizations cultivate adaptive capacity — have you thought about AI literacy as one of the adaptive muscles a congregation needs right now?</li>
+                <li>What would a 'contextually grounded' AI literacy pathway look like for a rural congregation versus an urban one — and is that a question your network is positioned to explore?</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="start-card">
+            <p class="start-tag">START 5</p>
+            <h3>Pacific School of Religion</h3>
+            <p class="proj-name">Transformative Learning Collaborative</p>
+            <p class="body-text">The name alone is worth noting — their project is explicitly framed around transformative learning, which is the same theoretical tradition you're working from. Their focus on under-resourced communities, flexible non-credit credentials, and building cross-institutional ecosystems that 'meet learners where they are' resonates closely with your public-library-style, patron-facing orientation. They're also actively building technological infrastructure through the Kwaray platform, suggesting genuine appetite for innovative instructional partnership.</p>
+            <div class="mirror-block">
+              <p class="tag">A MIRROR</p>
+              <p>They named their project after the same learning theory that shapes your practice — that's not a coincidence, it's a conversation waiting to happen.</p>
+            </div>
+            <div class="lead-with">
+              <p class="tag">LEAD WITH</p>
+              <ul>
+                <li>Your collaborative is built on transformative learning theory — have you thought about what the 'disorienting dilemma' looks like for a lay leader encountering AI for the first time?</li>
+                <li>What would it mean to build AI literacy into your non-credit credential pathways as a foundational competency rather than a supplemental topic?</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="start-card">
+            <p class="start-tag wild">WILD CARD</p>
+            <h3>Wesley Seminary (Indiana Wesleyan University)</h3>
+            <p class="proj-name">VIA Journeys</p>
+            <p class="body-text">VIA Journeys describes itself as an 'AI-powered, human-driven ecosystem' that personalizes ministerial training across a pastor's career — they are the only project in the Pathways network that has explicitly built AI into their formation architecture. Their vision of adaptive, personalized pathways for leaders at every vocational stage, combined with a large network of partners across denominations, creates a genuinely unusual context for your work: they're already asking how AI serves formation, but their focus is on the system rather than the learner's encounter with the machine.</p>
+            <p class="body-text">This is a wild card because they're not primarily a congregational formation project — but they may be the one partner in this network already wrestling with AI as a formation tool, which makes them a potential thought partner on the theoretical question underneath your work, not just a deployment context for your curriculum.</p>
+            <div class="mirror-block">
+              <p class="tag">A MIRROR</p>
+              <p>They're building the AI-powered ecosystem; you're asking what happens inside a person when they first encounter it.</p>
+            </div>
+            <div class="lead-with">
+              <p class="tag">LEAD WITH</p>
+              <ul>
+                <li>You've built AI into your formation ecosystem — but have you thought about what a congregant or lay leader actually experiences in that first dialogical encounter with the machine, and whether that experience itself is formational?</li>
+                <li>What would it mean to design for the disorienting dilemma rather than around it?</li>
+              </ul>
+            </div>
+          </div>
+
+          <p class="plan-footer">Bring this to the Expo floor. Your conversation wasn't stored — only this plan.</p>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  var btn = document.getElementById('planToggleBtn');
+  var body = document.getElementById('planBody');
+  btn.addEventListener('click', function () {
+    var open = body.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+</script>
